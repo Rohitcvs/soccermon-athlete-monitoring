@@ -44,6 +44,7 @@ an athlete's own normal come before new injuries in the following days?
 - **Wellness:** each rating converted to a z-score against the athlete's own previous 28 days, so a rating
   is judged against what is normal for her. Higher scores mean a better state, so a negative z-score means
   worse than her normal (for sleep duration, fewer hours).
+  The direction for fatigue, soreness and readiness is stated in published SoccerMon research; for mood, stress and sleep quality it comes from documentation for PMData, another dataset collected with the same PmSys app, and fits the fact that all seven ratings correlate positively in this data.
 - **Outcome:** a new injury episode (an injury report with none in the previous 7 days) starting within the
   next 7 days. Days during an ongoing episode were excluded, since an injured athlete isn't at risk of a new
   injury.
