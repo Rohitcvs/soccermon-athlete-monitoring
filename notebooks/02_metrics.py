@@ -23,6 +23,22 @@ FIG.mkdir(parents=True, exist_ok=True)
 df = pd.read_parquet("data/processed/player_day.parquet")
 
 # %% [markdown]
+# ## Check daily load against the raw training sessions
+# Daily load should equal the sum of sRPE (RPE x minutes) over that day's sessions.
+
+# %%
+sessions = pd.read_parquet("data/processed/sessions.parquet")
+from_sessions = sessions.groupby(["player_id", "date"])["srpe"].sum().rename("load_from_sessions").reset_index()
+check = df.merge(from_sessions, on=["player_id", "date"], how="inner")
+session_check = {
+    "training_days": len(check),
+    "exact_match_share": round((check["load_from_sessions"] == check["daily_load"]).mean(), 4),
+    "correlation": round(check["load_from_sessions"].corr(check["daily_load"]), 4),
+}
+print(session_check)
+pd.Series(session_check).to_csv("results/session_check.csv")
+
+# %% [markdown]
 # ## Compute the metrics two ways: missing days as rest (0) vs. left missing
 # The comparison tells us which assumption the dataset's authors used.
 
@@ -38,6 +54,7 @@ for label, table in [("missing = 0", as_zero), ("missing = missing", as_missing)
         if provided in table.columns:
             rows.append({"assumption": label, **compare_to_provided(table, mine, provided)})
 validation = pd.DataFrame(rows)
+validation.to_csv("results/metric_validation.csv", index=False)
 validation
 
 # %% [markdown]
@@ -65,8 +82,9 @@ plt.show()
 
 # %% [markdown]
 # ## Wellness compared with each athlete's own normal (z-scores)
-# Check each item's scale direction in the SoccerMon paper (is 5 good or bad?) before
-# interpreting signs. Note it in the report.
+# On the PmSys scales, higher scores mean a better state for every rating (fatigue: higher = fresher;
+# soreness: 1 = very sore, 5 = feeling great; stress: higher = less stressed), and sleep duration is hours.
+# So a negative z-score means worse than the athlete's own normal. Sources are in the report.
 
 # %%
 items = [c for c in WELLNESS if c in chosen.columns]

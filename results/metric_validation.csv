@@ -1,0 +1,13 @@
+assumption,metric,days_compared,correlation,median_abs_gap,share_within_0.1
+missing = 0,acwr,23523,0.9971,0.0,0.9846
+missing = 0,atl,36250,0.9977,0.0,0.9848
+missing = 0,ctl28,35200,0.9984,0.0014,0.978
+missing = 0,weekly_load,36250,0.9978,0.0,0.9896
+missing = 0,monotony,21157,0.9823,0.0024,0.9767
+missing = 0,strain,21157,0.9781,5.1772,0.0099
+missing = missing,acwr,23523,0.9971,0.0,0.9846
+missing = missing,atl,36250,0.9977,0.0,0.9848
+missing = missing,ctl28,35200,0.9984,0.0014,0.978
+missing = missing,weekly_load,36250,0.9978,0.0,0.9896
+missing = missing,monotony,21157,0.9823,0.0024,0.9767
+missing = missing,strain,21157,0.9781,5.1772,0.0099

@@ -52,7 +52,7 @@ ax.set_ylabel("Share reported")
 plt.tight_layout()
 plt.savefig(FIG / "01_reporting_rate.png", dpi=150)
 plt.show()
-# Takeaway: write one sentence here about when reporting drops (e.g. off-season).
+# Takeaway: reporting drops for both teams every December (off-season).
 
 # %% [markdown]
 # ## Training load across the season
@@ -68,6 +68,7 @@ plt.show()
 
 # %% [markdown]
 # ## Wellness: distribution of each rating
+# Higher scores mean a better state (e.g. fatigue 5 = fresh, soreness 5 = feeling great); sleep duration is hours.
 
 # %%
 items = [c for c in WELLNESS if c in df.columns]

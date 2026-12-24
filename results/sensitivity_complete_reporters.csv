@@ -1,0 +1,4 @@
+predictor,per,odds_ratio,ci_low,ci_high,p_value,player_days,days_with_injury_ahead,players
+my_acwr,0.1,1.032,0.99,1.077,0.1362,11200,79,18
+my_acwr_ewma,0.1,1.071,1.018,1.127,0.0078,11537,79,18
+high_acwr,1.0,2.315,1.002,5.349,0.0494,11200,79,18

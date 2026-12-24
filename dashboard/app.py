@@ -34,7 +34,7 @@ def flags_for(day):
             reasons.append(f"ACWR {r['my_acwr']:.2f}")
         for c in z_cols:
             if pd.notna(r[c]) and r[c] < WELLNESS_LOW:
-                reasons.append(f"{c[:-2].replace('_', ' ')} {r[c]:.1f} SD below normal")
+                reasons.append(f"{c[:-2].replace('_', ' ')} score {abs(r[c]):.1f} SD below own normal (worse)")
         if reasons:
             rows.append({"athlete": r["player_id"], "team": r["team"], "reasons": "; ".join(reasons)})
     return pd.DataFrame(rows)
@@ -52,7 +52,9 @@ coach, athlete, findings = st.tabs(["Coach view", "Athlete view", "Findings"])
 
 with coach:
     st.info(f"How to read this: athletes are flagged when ACWR is above {ACWR_HIGH} (a sudden jump in load) "
-            f"or a wellness rating is more than {abs(WELLNESS_LOW)} SD below their own recent normal.")
+            f"or a wellness rating is more than {abs(WELLNESS_LOW)} SD below their own recent normal. "
+            "Higher wellness scores mean a better state (fatigue: higher = fresher; soreness: higher = less sore), "
+            "so below normal always means worse than usual.")
     teams = sorted(df["team"].unique())
     team = st.selectbox("Team", teams)
     team_df = df[df["team"] == team]
@@ -72,7 +74,8 @@ with coach:
 
 with athlete:
     st.info("How to read this: the shaded band (0.8-1.3) is a common reference range for ACWR. "
-            "Wellness lines show how far each rating is from the athlete's own normal (0 = typical).")
+            "Wellness lines show how far each rating is from the athlete's own normal "
+            "(0 = typical, above 0 = better, below 0 = worse; a higher fatigue score means fresher).")
     player = st.selectbox("Athlete", sorted(df["player_id"].unique()))
     one = df[df["player_id"] == player].sort_values("date")
 
@@ -95,13 +98,15 @@ with athlete:
         for c in chosen:
             z_fig.add_scatter(x=one["date"], y=one[c].rolling(7, min_periods=3).mean(), name=c[:-2])
         z_fig.add_hline(y=0, line_color="black", line_width=1)
-        z_fig.update_layout(title="Wellness vs. own normal (7-day average of z-scores)", height=300,
+        z_fig.update_layout(title="Wellness vs. own normal (7-day average of z-scores, higher = better)", height=300,
                             margin={"t": 40, "b": 10})
         st.plotly_chart(z_fig, width="stretch")
 
 with findings:
     st.info("How to read this: an odds ratio above 1 means higher odds of a new injury in the next 7 days. "
             "If the 95% interval includes 1, the data can't rule out no association. "
+            "Wellness scores (_z) run higher = better, so an odds ratio above 1 for fatigue_z "
+            "means fresher athletes had higher odds, not more tired ones. "
             "These are associations, not causes.")
     if results.empty:
         st.warning("Run notebook 03 to produce results/main_7day.csv.")

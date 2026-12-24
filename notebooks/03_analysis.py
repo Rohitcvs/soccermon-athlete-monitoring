@@ -52,6 +52,9 @@ main
 # How to read it: an odds ratio of 1.20 for my_acwr "per 0.1" means each 0.1 rise in ACWR is
 # linked to 20% higher odds of a new injury in the next 7 days. If the 95% CI includes 1,
 # the data can't rule out "no association".
+#
+# Wellness scores run so that higher = better state. An odds ratio above 1 for fatigue_z therefore means
+# athletes who felt FRESHER than their own normal had higher odds, not more tired ones.
 
 # %%
 plot = main.dropna(subset=["odds_ratio"]).iloc[::-1]
@@ -60,7 +63,8 @@ plt.errorbar(plot["odds_ratio"], plot["predictor"],
              xerr=[plot["odds_ratio"] - plot["ci_low"], plot["ci_high"] - plot["odds_ratio"]], fmt="o")
 plt.axvline(1, color="black", linewidth=1)
 plt.xscale("log")
-plt.xlabel("Odds ratio for a new injury within 7 days (95% CI, log scale)")
+plt.xlabel("Odds ratio for a new injury within 7 days (95% CI, log scale)\n"
+           "Wellness (_z): higher = better state (fatigue_z: fresher)")
 plt.title("Load and wellness before injury")
 plt.tight_layout()
 plt.savefig(FIG / "03_odds_ratios.png", dpi=150)
@@ -101,7 +105,8 @@ for _, row in onsets.iterrows():
     pre.append(window.assign(days_before=(row["date"] - window["date"]).dt.days))
 pre = pd.concat(pre)
 trend = pre.groupby("days_before")["my_acwr"].median().sort_index(ascending=False)
-ax = trend.plot(figsize=(8, 3.5), marker="o", title="Median ACWR in the 21 days before a new injury")
+fig, ax = plt.subplots(figsize=(8, 3.5))  # own figure, so it never draws over the previous one
+trend.plot(ax=ax, marker="o", title="Median ACWR in the 21 days before a new injury")
 ax.invert_xaxis()
 ax.set_xlabel("Days before injury")
 plt.tight_layout()

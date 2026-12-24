@@ -6,7 +6,8 @@ Definitions follow the SoccerMon paper (Midoglu et al., 2024):
 - ATL (acute load) = average daily load over the last 7 days
 - CTL (chronic load) = average daily load over the last 28 days
 - ACWR = ATL / CTL
-- monotony = average daily load over 7 days / its standard deviation
+- monotony = average daily load over 7 days / its standard deviation (population SD, ddof=0;
+  validation showed this is the definition the dataset uses)
 - strain = weekly load x monotony
 
 We also compute an exponentially weighted ACWR, a common alternative that weights recent
@@ -31,7 +32,7 @@ def add_load_metrics(df, load_col="daily_load", fill_missing_with_zero=True):
 
         acute_sum = load.rolling(7, min_periods=7).sum()
         acute_mean = load.rolling(7, min_periods=7).mean()
-        acute_sd = load.rolling(7, min_periods=7).std()
+        acute_sd = load.rolling(7, min_periods=7).std(ddof=0)  # population SD, matching SoccerMon
         chronic_mean = load.rolling(28, min_periods=28).mean()
 
         g["my_weekly_load"] = acute_sum

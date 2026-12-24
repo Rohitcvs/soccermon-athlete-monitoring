@@ -31,8 +31,8 @@ def test_monotony_and_strain():
     loads = [0.0] * 21 + [100, 200, 300, 400, 500, 600, 700]
     last = add_load_metrics(player_days(loads)).iloc[-1]
     week = np.array([100, 200, 300, 400, 500, 600, 700])
-    assert last["my_monotony"] == pytest.approx(week.mean() / week.std(ddof=1))
-    assert last["my_strain"] == pytest.approx(week.sum() * week.mean() / week.std(ddof=1))
+    assert last["my_monotony"] == pytest.approx(week.mean() / week.std(ddof=0))  # population SD
+    assert last["my_strain"] == pytest.approx(week.sum() * week.mean() / week.std(ddof=0))
 
 
 def test_missing_days_count_as_rest_by_default():
