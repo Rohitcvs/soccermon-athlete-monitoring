@@ -39,6 +39,7 @@ The [full report](report/report.md) covers methods, results, limitations and rec
 
 A Streamlit dashboard for staff: who is flagged today and why, one athlete's history, and the model results.
 Wellness scores run higher = better, so "below normal" always means worse than usual.
+The direction for fatigue, soreness and readiness is stated in published SoccerMon research; for mood, stress and sleep quality it comes from documentation for PMData, another dataset collected with the same PmSys app, and fits the fact that all seven ratings correlate positively in this data.
 
 **Coach view**
 
